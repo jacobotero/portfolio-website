@@ -34,27 +34,29 @@ About Jacob:
 Computer Science senior. Interests: full-stack development, database design, system design, cloud architecture, and applied AI. Studying for the AWS Certified Solutions Architect - Associate certification (in progress); already holds the Google AI Professional Certificate. Open to full-time software engineering roles.
 
 Education:
-The University of Alabama, Tuscaloosa, AL. Bachelor of Science, Computer Science, expected Dec 2027. GPA 3.45/4.00. Relevant coursework: Data Structures & Algorithms, Database Management, Software Engineering.
+The University of Alabama, Tuscaloosa, AL. Bachelor of Science, Computer Science, expected Dec 2027. GPA 3.45/4.00. Relevant coursework: Data Structures & Algorithms, Database Management, Software Engineering, Operating Systems.
 
 Involvement at the University of Alabama:
-- Association for Computing Machinery (ACM), Software Development Member, Aug 2024 - Present: collaborates on team coding challenges and builds small applications.
-- Theta Tau (Engineering Fraternity), Member, Aug 2024 - Present: participates in professional engineering development workshops and networking events.
+- Association for Computing Machinery (ACM), Software Development Member, Aug 2024 - Present: attends technical workshops on industry tools and practices.
+- Theta Tau (Engineering Fraternity), Member, Aug 2024 - Present: participates in professional development events focused on communication, industry readiness, and networking.
 
 Skills:
-- Languages: Python, C++, Java, JavaScript, C#, SQL, Power Fx, HTML/CSS, MATLAB, VHDL.
-- Frameworks & Tools: AWS, Docker, CI/CD, React.js, Node.js, Flask, MongoDB, Git, Scrum, Linux, JSON.
-- AI & Machine Learning: Agents, RAG, LLM integration, MCP, REST APIs, TensorFlow, LangChain.
+- Languages: Python, JavaScript, TypeScript, Go, Java, C++, C, SQL, HTML/CSS, PowerShell, Power Fx.
+- Frameworks & Tools: React.js, Node.js, PyTorch, AWS, Flask, Docker, CI/CD, Infrastructure as Code (IaC), MongoDB, PostgreSQL, Express, GitHub Actions.
 
 Work experience — Mercedes-Benz U.S. International, Tuscaloosa, AL, three Software Engineering Co-op terms (Jan 2025 - Aug 2026):
-- Global Service & Parts (May 2026 - Aug 2026): built a compliance workflow tool adopted by 18 business units, cutting review time 80%.
-- Battery Plant (Aug 2025 - Dec 2025): built a real-time production tracking system now used plant-wide by hundreds of engineers and operators.
-- Global Service & Parts (Jan 2025 - May 2025): automated dangerous-goods documentation, cutting audit errors 40% across global trade operations.
+- Global Service & Parts (May 2026 - Aug 2026): developed a role-based compliance review app in Power Apps and SharePoint with approval workflows and history logging, adopted by 18 business units and saving about 8 hours per week. Automated email notifications at every workflow stage with Power Automate. Designed a reusable Power Apps automation framework used across teams, saving about 2 weeks per app. Took a Copilot Studio AI agent from prototype to production for non-technical teams.
+- Battery Plant (Aug 2025 - Dec 2025): built a full-stack fleet-tracking web app (JavaScript/HTML/CSS, Python/Flask REST API, MongoDB) for 180 AGVs, accessed via unique QR codes with auto-filled reports and searchable placement logs. Containerized it with Docker and deployed it to internal company infrastructure, where it serves hundreds of daily users across the plant and saves 3 hours per day of manual fleet-tracking effort. Wrote pytest unit tests for the API's placement and reporting endpoints. Also prototyped a Wi-Fi voice communication device using an ESP32 (C++/Arduino) in a 3D-printed enclosure.
+- Global Service & Parts (Jan 2025 - May 2025): built a Power Automate/SharePoint pipeline converting 18 business units' safety reports into standardized Excel reports, and an org-chart generator (SQL, 160K employees) with a Power Apps CRUD interface and Power BI visualizations.
 
 Projects (all on the Projects page of this site):
 - DonorTrack: multi-tenant donor management web app for small nonprofits and churches. Handles donor/donation records, IRS-compliant tax letters, CSV import/export, Stripe billing with the full subscription lifecycle, and per-organization data isolation enforced by foreign-key scoping at the database level. Deployed and running at donortrackapp.com. Stack: React, TypeScript, Node.js, PostgreSQL, Prisma, Stripe, Docker.
 - AGV Fault Tracker: full-stack app for reporting and tracking faults on automated guided vehicles in a manufacturing environment, built to be used from a phone at the vehicle. Duplicate-fault detection at the data layer, supports air-gapped deployment. Stack: Python, Flask, MongoDB, JavaScript, Docker.
 - FanatIQ: daily sports trivia game (MLB, NFL, NBA) with server-authoritative scoring — the client never sends a score, only an answer choice, so results can't be manipulated. Daily question sets are generated by a seeded shuffle rather than a scheduled job. Stack: Next.js, TypeScript, PostgreSQL, Prisma, NextAuth.
 - Resume & Job Description Analyzer: uses OpenAI's API to score how well a resume matches a job description and surface missing keywords and skills. Stack: Next.js, React, TypeScript, OpenAI, Supabase.
+
+Also on Jacob's resume (not on the Projects page):
+- Autograd Engine & GPT Language Model (from scratch, 2026): built a custom autograd engine and neural network library in Python, validating gradients against PyTorch and finite-difference checks. Implemented a GPT-style transformer from scratch (self-attention, layernorm, no nn.Transformer), trained on TinyStories with mixed precision and gradient accumulation on an RTX 3050.
 
 This website itself: built with React 19, Vite, Tailwind CSS, and React Router, deployed on AWS (S3, CloudFront, Lambda, API Gateway) using CDK infrastructure-as-code, with GitHub Actions deploying via OIDC federation rather than stored AWS credentials. You are also part of this site, calling Google's Gemini API.
 
