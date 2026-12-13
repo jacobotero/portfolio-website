@@ -75,44 +75,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'agv-fault-tracker',
-    title: 'AGV Fault Tracker',
-    tagline: 'Fault reporting for automated guided vehicles on the plant floor',
-    description:
-      'A full-stack web application for tracking and managing faults on automated guided vehicles in a manufacturing environment, built to be reported from a phone at the vehicle rather than from a desk.',
-    tech: ['Python', 'Flask', 'MongoDB', 'JavaScript', 'Docker'],
-    highlights: [
-      'Organizes fault reports by department and resolves them with automatic status updates',
-      'Duplicate detection prevents multiple open reports against the same AGV',
-      'Supports air-gapped deployment for offline and network-isolated plant environments',
-    ],
-    cover: '/covers/agv-fault-tracker.svg',
-    github: 'https://github.com/jacobotero/agv-fault-tracker',
-    featured: true,
-    detail: {
-      problem:
-        'When an automated guided vehicle faults on a manufacturing floor, the person who finds it is standing next to it, not at a computer. Reporting that fault needed to be fast and mobile, and the same vehicle often gets reported repeatedly by different people before anyone resolves it.',
-      approach: [
-        'Built a Flask backend over MongoDB storing fault reports keyed by AGV number and department.',
-        'Added duplicate detection so a second report against an AGV with an open fault is caught rather than creating a parallel ticket.',
-        'Built a responsive vanilla-JavaScript frontend that works on a phone held in front of the vehicle.',
-        'Added search and filtering by AGV number so maintenance can find a vehicle’s history quickly.',
-        'Supported an air-gapped deployment path, since plant networks are frequently isolated from the internet.',
-      ],
-      outcome: [
-        'Fault reporting moved from a desk-bound process to something done at the vehicle.',
-        'Duplicate open reports against the same AGV are prevented at the data layer.',
-        'Deployable in both standard and air-gapped environments.',
-      ],
-      stack: [
-        { layer: 'Backend', tech: 'Python 3.7+, Flask, Flask-CORS' },
-        { layer: 'Database', tech: 'MongoDB (local, Docker, or Atlas)' },
-        { layer: 'Frontend', tech: 'Vanilla JavaScript, HTML5, CSS3' },
-        { layer: 'Deployment', tech: 'Standard and air-gapped environments' },
-      ],
-    },
-  },
-  {
     slug: 'fanatiq',
     title: 'FanatIQ',
     tagline: 'Daily sports trivia with server-authoritative scoring',
@@ -161,35 +123,114 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'resume-analyzer',
-    title: 'Resume & Job Description Analyzer',
-    tagline: 'AI-powered resume-to-job-description match scoring',
+    slug: 'ai-from-scratch',
+    title: 'AI from Scratch',
+    tagline: 'An autograd engine and neural-network library, written by hand',
     description:
-      'Upload a resume and a job description and get a compatibility score plus specific feedback on what is strong, what is missing, and which keywords and skills would improve alignment.',
-    tech: ['Next.js', 'React', 'TypeScript', 'OpenAI', 'Tailwind CSS', 'Node.js', 'Supabase'],
+      'Learning machine learning by building each piece myself before using the library version: a scalar autograd engine and neural-network library checked against PyTorch, then the same network in NumPy and PyTorch, up to MNIST.',
+    tech: ['Python', 'PyTorch', 'NumPy', 'pytest'],
     highlights: [
-      'Scores resume-to-posting fit using semantic similarity, keyword density, and contextual relevance',
-      'Surfaces missing keywords and skills as actionable feedback rather than just a number',
-      'Accepts PDF, DOCX, and plain-text uploads',
+      'A Value class that builds a computation graph and runs reverse-mode backpropagation, with a topological sort for backward()',
+      'Gradients tested against PyTorch with pytest, including nodes used more than once in the graph',
+      'Rebuilt the same network in NumPy (about 900× faster than the scalar engine) and PyTorch, reaching 97.38% test accuracy on MNIST',
     ],
-    cover: '/covers/resume-analyzer.svg',
-    github: 'https://github.com/jacobotero/resume-anaylzer',
+    cover: '/covers/ai-from-scratch.svg',
+    github: 'https://github.com/jacobotero/ai-learning-journey',
+    featured: true,
+    detail: {
+      problem:
+        'It is easy to train a model with a few library calls and still not know what backpropagation is doing. I wanted to understand each piece well enough to write it myself, then move to the real tools knowing what they do underneath.',
+      approach: [
+        'Wrote a scalar autograd engine: a Value class supporting add, multiply, power, divide, ReLU and tanh, building a computation graph and running reverse-mode backpropagation in topological order.',
+        'Built Neuron, Layer and MLP classes on top of the engine, and trained a 337-parameter MLP to 99% accuracy on the two-moons dataset.',
+        'Tested the engine with pytest: gradients against PyTorch, nodes used more than once, parameter counts, and that training lowers the loss.',
+        'Rewrote the same network as NumPy matrix multiplies, then in PyTorch, first with a hand-written training loop and then with nn.Sequential and an optimizer.',
+        'Trained a 784→128→64→10 network and a small CNN on MNIST on my own GPU.',
+      ],
+      outcome: [
+        'A working autograd engine whose gradients match PyTorch.',
+        'The NumPy version runs about 900× faster than the scalar engine.',
+        '97.38% test accuracy on MNIST in 5 epochs.',
+      ],
+      stack: [
+        { layer: 'Language', tech: 'Python' },
+        { layer: 'From scratch', tech: 'Custom autograd engine and nn library' },
+        { layer: 'Libraries', tech: 'NumPy, PyTorch (CUDA)' },
+        { layer: 'Testing', tech: 'pytest' },
+      ],
+    },
+  },
+  {
+    slug: 'dailytake',
+    title: 'DailyTake',
+    tagline: 'One question a day, answered with your friends',
+    description:
+      'A mobile app built around one daily prompt. A new question drops at a random time each afternoon; you post your take, see what your friends said, like and reply, and keep a streak going.',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
+    highlights: [
+      'Daily prompt drops at a random time in a noon to 6 PM window, scheduled by a Supabase Edge Function, with push notifications when it lands',
+      'Friends feed with takes, likes, replies, friend requests and current and longest streaks',
+      'Premium status is only ever set server-side by a webhook, and a database trigger ignores any change to it from the app',
+    ],
+    cover: '/covers/dailytake.svg',
+    github: 'https://github.com/jacobotero/DailyTake',
     featured: false,
     detail: {
       problem:
-        'Applicants are told to tailor their resume to each posting, but rarely get told what specifically is missing. Generic advice does not survive contact with a particular job description.',
+        'Most social apps reward scrolling. I wanted something small that friends check once a day: one shared question, everyone answers, then you see what everyone else said.',
       approach: [
-        'Built an upload flow accepting resumes and job descriptions as PDF, DOCX, or plain text.',
-        'Compared the two documents using natural language processing rather than plain keyword matching, combining semantic similarity, keyword density, and contextual relevance.',
-        'Produced a percentage match score alongside a breakdown of strengths, weaknesses, and missing terms.',
+        'Built the app in React Native with Expo and Expo Router, using TanStack Query for server state.',
+        'Modeled users, prompts, takes, likes, replies and friendships in Supabase Postgres, with row-level security policies.',
+        'Wrote Supabase Edge Functions for the daily prompt scheduler, the push notification sender and the subscription webhook.',
+        'Added email one-time-code sign-in, usernames and profile photos through Supabase auth and storage.',
+        'Locked premium status to the server: only the webhook can change it, and a database trigger discards any change to it sent from the app.',
       ],
       outcome: [
-        'Turns "tailor your resume" into a specific, per-posting list of gaps.',
-        'Returns a score and feedback in a single pass after upload.',
+        'Full daily loop working end to end: prompt drop, notification, take, friends feed and streaks.',
+        'A client cannot grant itself premium, even with a modified app.',
       ],
       stack: [
-        { layer: 'Frontend', tech: 'Next.js, React, Tailwind CSS' },
-        { layer: 'Backend', tech: 'Node.js, Supabase' },
+        { layer: 'App', tech: 'React Native, Expo, Expo Router, TypeScript' },
+        { layer: 'Data', tech: 'Supabase (PostgreSQL with row-level security, auth, storage)' },
+        { layer: 'Server jobs', tech: 'Supabase Edge Functions' },
+        { layer: 'State', tech: 'TanStack Query' },
+        { layer: 'Subscriptions', tech: 'RevenueCat' },
+      ],
+    },
+  },
+  {
+    slug: 'draft-battle',
+    title: 'Draft Battle',
+    tagline: 'A real-time fantasy football snake draft for 2 or 3 players',
+    description:
+      'A multiplayer game where 2 or 3 friends join a room and run a snake draft, picking players week by week from the real NFL season, then compare PPR scores.',
+    tech: ['React', 'Node.js', 'Express', 'Socket.io', 'Vite'],
+    highlights: [
+      'Real-time rooms over Socket.io: create a room, share the code, and every pick shows up for every player instantly',
+      'The server owns the game state and rejects out-of-turn picks, duplicate players and filled positions',
+      'Scores come from real NFL weekly stats pulled from the Sleeper API, with standard PPR scoring',
+    ],
+    cover: '/covers/draft-battle.svg',
+    github: 'https://github.com/jacobotero/Fantasy-Football-Mini-Game',
+    featured: false,
+    detail: {
+      problem:
+        'Fantasy football drafts happen once a year. I wanted a quick game friends could play any time: draft a team from a past week of real games and see who would have won.',
+      approach: [
+        'Built a Node.js and Express server with Socket.io rooms, where each room holds the full game state and broadcasts it after every change.',
+        'Generated snake draft order for 2 or 3 players and enforced turns, positions and unique players on the server.',
+        'Pulled player data and weekly stats from the Sleeper API and scored picks with standard PPR rules plus a custom penalty.',
+        'Added a shared pick timer with pause, resume and restart, and a toggle to hide scores until the reveal.',
+        'Built the client in React with Vite and React Router.',
+      ],
+      outcome: [
+        'Two or three players can draft together in real time from separate devices.',
+        'The server is the single source of truth, so a client cannot pick out of turn.',
+      ],
+      stack: [
+        { layer: 'Frontend', tech: 'React, Vite, React Router, Socket.io client' },
+        { layer: 'Backend', tech: 'Node.js, Express, Socket.io' },
+        { layer: 'Data', tech: 'Sleeper API (NFL players and weekly stats)' },
       ],
     },
   },

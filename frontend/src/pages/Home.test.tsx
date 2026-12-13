@@ -20,10 +20,10 @@ describe('Home', () => {
   it('shows exactly the three featured projects', () => {
     renderHome()
     expect(screen.getByText('DonorTrack')).toBeInTheDocument()
-    expect(screen.getByText('AGV Fault Tracker')).toBeInTheDocument()
+    expect(screen.getByText('AI from Scratch')).toBeInTheDocument()
     expect(screen.getByText('FanatIQ')).toBeInTheDocument()
     expect(
-      screen.queryByText('Resume & Job Description Analyzer'),
+      screen.queryByText('Draft Battle'),
     ).not.toBeInTheDocument()
   })
 

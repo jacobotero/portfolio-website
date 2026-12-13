@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { allTech, getProject, projects } from './projects'
 
 describe('projects data', () => {
-  it('has five projects', () => {
-    expect(projects).toHaveLength(5)
+  it('has six projects', () => {
+    expect(projects).toHaveLength(6)
   })
 
   it('has three featured projects for the home page', () => {

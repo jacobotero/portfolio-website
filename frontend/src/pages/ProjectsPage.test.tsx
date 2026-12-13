@@ -21,11 +21,10 @@ describe('ProjectsPage', () => {
   it('renders every project by default', () => {
     renderPage()
     expect(screen.getByText('DonorTrack')).toBeInTheDocument()
-    expect(screen.getByText('AGV Fault Tracker')).toBeInTheDocument()
     expect(screen.getByText('FanatIQ')).toBeInTheDocument()
-    expect(
-      screen.getByText('Resume & Job Description Analyzer'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('AI from Scratch')).toBeInTheDocument()
+    expect(screen.getByText('DailyTake')).toBeInTheDocument()
+    expect(screen.getByText('Draft Battle')).toBeInTheDocument()
     expect(
       screen.getByText('Portfolio Website Infrastructure'),
     ).toBeInTheDocument()
@@ -35,9 +34,9 @@ describe('ProjectsPage', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.click(screen.getByRole('button', { name: 'Flask' }))
+    await user.click(screen.getByRole('button', { name: 'Express' }))
 
-    expect(screen.getByText('AGV Fault Tracker')).toBeInTheDocument()
+    expect(screen.getByText('Draft Battle')).toBeInTheDocument()
     expect(screen.queryByText('DonorTrack')).not.toBeInTheDocument()
   })
 
@@ -45,11 +44,11 @@ describe('ProjectsPage', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.click(screen.getByRole('button', { name: 'Flask' }))
+    await user.click(screen.getByRole('button', { name: 'Express' }))
     await user.click(screen.getByRole('button', { name: 'All' }))
 
     expect(screen.getByText('DonorTrack')).toBeInTheDocument()
-    expect(screen.getByText('AGV Fault Tracker')).toBeInTheDocument()
+    expect(screen.getByText('Draft Battle')).toBeInTheDocument()
   })
 
   it('links each card to its detail page', () => {
@@ -63,9 +62,9 @@ describe('ProjectsPage', () => {
     renderPage()
 
     const all = screen.getByRole('button', { name: 'All' })
-    const flask = screen.getByRole('button', { name: 'Flask' })
-    await user.click(flask)
-    expect(flask).toHaveAttribute('aria-pressed', 'true')
+    const express = screen.getByRole('button', { name: 'Express' })
+    await user.click(express)
+    expect(express).toHaveAttribute('aria-pressed', 'true')
     expect(all).toHaveAttribute('aria-pressed', 'false')
   })
 

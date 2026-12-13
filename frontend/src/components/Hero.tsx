@@ -42,6 +42,13 @@ export function Hero() {
     <PageHero fullHeight>
       <div className="grid lg:grid-cols-[1.1fr_auto] gap-10 lg:gap-16 items-center py-16 lg:py-24">
         <div className="order-2 lg:order-none">
+          <p className="mb-5 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent text-accent text-xs font-medium">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"
+              aria-hidden="true"
+            />
+            Open to summer 2027 internships · Graduating Dec 2027
+          </p>
           {/* clamp's floor is 2.25rem, not the original 2.75rem: at a
               360-375px phone width that quarter-rem was enough to push a
               three-line heading, which read as oversized and cramped next
@@ -68,8 +75,8 @@ export function Hero() {
           <p className="sr-only">{ROLES.join(', ')}</p>
 
           <p className="mt-5 max-w-xl text-text-dim leading-relaxed">
-            Computer Science senior building full-stack products and the cloud
-            infrastructure they run on. Most drawn to applied AI, AWS
+            Computer Science senior at The University of Alabama building
+            full-stack products and the cloud infrastructure they run on. Most drawn to applied AI, AWS
             architecture, and taking a project from first commit to something
             deployed and running.
           </p>

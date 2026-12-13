@@ -13,8 +13,9 @@ export function AboutBlock() {
 
         <Reveal delay={0.08} className="mt-8 space-y-4 leading-relaxed text-text-dim">
           <p>
-            I'm a senior Computer Science student graduating soon and looking for
-            full-time software engineering roles. I've completed three software
+            I'm a Computer Science senior at The University of Alabama,
+            graduating in December 2027, and I'm looking for a summer 2027
+            software engineering internship. I've completed three software
             engineering co-ops at Mercedes-Benz U.S. International, building tools
             that went into real use on the plant floor and across global trade
             operations.

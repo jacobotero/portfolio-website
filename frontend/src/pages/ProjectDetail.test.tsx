@@ -55,8 +55,8 @@ describe('ProjectDetail', () => {
   })
 
   it('renders the stack table', () => {
-    renderAt('agv-fault-tracker')
-    expect(screen.getByText('MongoDB (local, Docker, or Atlas)')).toBeInTheDocument()
+    renderAt('draft-battle')
+    expect(screen.getByText('Sleeper API (NFL players and weekly stats)')).toBeInTheDocument()
   })
 
   it('renders the portfolio infrastructure case study, live demo pointed at the real site', () => {

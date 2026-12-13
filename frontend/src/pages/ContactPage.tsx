@@ -36,7 +36,7 @@ const CONNECT = [
 export function ContactPage() {
   useDocumentTitle(
     'Contact - Jacob Otero',
-    'Get in touch with Jacob Otero about full-time software engineering roles.',
+    'Get in touch with Jacob Otero about summer 2027 software engineering internships.',
   )
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
@@ -93,7 +93,7 @@ export function ContactPage() {
     <>
       <PageHero
         title="Get in touch"
-        subtitle="Have a project in mind or want to collaborate? I'd love to hear from you!"
+        subtitle="Hiring for a summer 2027 internship, or want to talk about a project? I'd love to hear from you."
       />
 
       <section className="px-6 pb-24">
@@ -127,7 +127,7 @@ export function ContactPage() {
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="Project Inquiry"
+                placeholder="Summer 2027 internship"
               />
 
               <div>
@@ -141,7 +141,7 @@ export function ContactPage() {
                   id="message"
                   name="message"
                   rows={5}
-                  placeholder="I'd like to discuss a project opportunity..."
+                  placeholder="Hi Jacob, I'd like to talk about..."
                   className="w-full bg-bg border border-border rounded-xl px-3.5 py-2.5 text-sm text-text placeholder:text-text-dim/60 focus:outline-none focus:border-accent transition-colors resize-none"
                 />
               </div>
