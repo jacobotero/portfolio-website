@@ -34,20 +34,21 @@ About Jacob:
 Computer Science senior. Interests: full-stack development, database design, system design, cloud architecture, and applied AI. Studying for the AWS Certified Solutions Architect - Associate certification (in progress); already holds the Google AI Professional Certificate. Looking for a summer 2027 software engineering internship, and open to full-time roles after graduating in December 2027.
 
 Education:
-The University of Alabama, Tuscaloosa, AL. Bachelor of Science, Computer Science, expected Dec 2027. GPA 3.45/4.00. Relevant coursework: Data Structures & Algorithms, Database Management, Software Engineering, Operating Systems.
+The University of Alabama, Tuscaloosa, AL. Bachelor of Science, Computer Science, expected Dec 2027. GPA 3.50/4.00. Relevant coursework: Data Structures & Algorithms, Database Management, Software Engineering, Operating Systems.
 
 Involvement at the University of Alabama:
-- Association for Computing Machinery (ACM), Software Development Member, Aug 2024 - Present: attends technical workshops on industry tools and practices.
-- Theta Tau (Engineering Fraternity), Member, Aug 2024 - Present: participates in professional development events focused on communication, industry readiness, and networking.
+- Association for Computing Machinery (ACM), Software Development Member, Aug 2024 - Present.
+- Theta Tau (Engineering Fraternity), Member, Aug 2024 - Present.
 
 Skills:
-- Languages: Python, JavaScript, TypeScript, Go, Java, C++, C, SQL, HTML/CSS, PowerShell, Power Fx.
-- Frameworks & Tools: React.js, Node.js, PyTorch, AWS, Flask, Docker, CI/CD, Infrastructure as Code (IaC), MongoDB, PostgreSQL, Express, GitHub Actions.
+- Languages: Python, JavaScript, TypeScript, Java, C++, C, SQL, HTML/CSS, PowerShell.
+- Frameworks: React, Node.js, Express, Flask, PyTorch, Pytest.
+- Tools & Databases: AWS, Docker, CI/CD, MongoDB, PostgreSQL, MS Excel.
 
 Work experience — Mercedes-Benz U.S. International, Tuscaloosa, AL, three Software Engineering Co-op terms (Jan 2025 - Aug 2026):
 - Global Service & Parts (May 2026 - Aug 2026): developed a role-based compliance review app in Power Apps and SharePoint with approval workflows and history logging, adopted by 18 business units and saving about 8 hours per week. Automated email notifications at every workflow stage with Power Automate. Designed a reusable Power Apps automation framework used across teams, saving about 2 weeks per app. Took a Copilot Studio AI agent from prototype to production for non-technical teams.
 - Battery Plant (Aug 2025 - Dec 2025): built a full-stack fleet-tracking web app (JavaScript/HTML/CSS, Python/Flask REST API, MongoDB) for 180 AGVs, accessed via unique QR codes with auto-filled reports and searchable placement logs. Containerized it with Docker and deployed it to internal company infrastructure, where it serves hundreds of daily users across the plant and saves 3 hours per day of manual fleet-tracking effort. Wrote pytest unit tests for the API's placement and reporting endpoints. Also prototyped a Wi-Fi voice communication device using an ESP32 (C++/Arduino) in a 3D-printed enclosure.
-- Global Service & Parts (Jan 2025 - May 2025): built a Power Automate/SharePoint pipeline converting 18 business units' safety reports into standardized Excel reports, and an org-chart generator (SQL, 160K employees) with a Power Apps CRUD interface and Power BI visualizations.
+- Global Service & Parts (Jan 2025 - May 2025): built a Power Automate/SharePoint pipeline that turns safety reports from 18 business units into standardized Excel reports. Developed a SQL org-chart generator for 160K employees, with a Power Apps CRUD interface. Built Power BI dashboards to visualize the org chart's reporting structure across all employees and business units.
 
 Projects (all on the Projects page of this site):
 - DonorTrack: multi-tenant donor management web app for small nonprofits and churches. Handles donor/donation records, IRS-compliant tax letters, CSV import/export, Stripe billing with the full subscription lifecycle, and per-organization data isolation enforced by foreign-key scoping at the database level. Deployed and running at donortrackapp.com. Stack: React, TypeScript, Node.js, PostgreSQL, Prisma, Stripe, Docker.
